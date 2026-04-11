@@ -1,0 +1,26 @@
+{
+  "bag": "/home/cooper/rtab_ws/data/2019-10-24-17-51-58.bag",
+  "depth_topic": "/camera/depth/image_rect_raw",
+  "camera_info_topic": "/camera/depth/camera_info",
+  "volume_dims": [
+    96,
+    96,
+    96
+  ],
+  "voxel_size": 0.04,
+  "trunc_dist": 0.08,
+  "max_depth": 4.0,
+  "min_depth": 0.2,
+  "integration_stride": 3,
+  "frames_processed": 916,
+  "odometry_success": 915,
+  "odometry_fail": 0,
+  "integrated_frames": 306,
+  "integrated_voxel_updates_total": 11586096,
+  "surface_points": 3664,
+  "elapsed_sec": 55.944539308547974,
+  "outputs": {
+    "point_cloud": "/home/cooper/kinectfusion/output/2019-10-24-17-51-58_kinectfusion_tsdf/tsdf_surface_points.ply",
+    "trajectory": "/home/cooper/kinectfusion/output/2019-10-24-17-51-58_kinectfusion_tsdf/camera_trajectory_tum.txt"
+  }
+}
