@@ -1,0 +1,104 @@
+任务计划（执行版）
+1) 从 ROS bag 读取 RGB、Depth、CameraInfo、Extrinsics、Odom。
+2) 使用 bag time 对 RGB 和 Depth 做最近邻配对，阈值 50ms。
+3) 将深度投影到彩色相机平面，输出 16-bit 对齐深度图并做 z-buffer。
+4) 导出 /odom 为 TUM 轨迹文本。
+5) 保存配对清单、统计结果和相机参数。
+
+执行配置
+- bag: /home/cooper/rtab_ws/data/2019-10-24-17-51-58.bag
+- rgb_topic: /camera/color/image_raw
+- depth_topic: /camera/depth/image_rect_raw
+- odom_topic: /odom
+- out_dir: /home/cooper/kinectfusion/data
+- max_pair_dt_ms: 50.0
+
+相机参数（来自 bag 首条消息）
+- color_info (/camera/color/camera_info) frame=camera_color_optical_frame size=640x480 model=plumb_bob
+- color K: [617.162109375, 0.0, 329.2086486816406, 0.0, 617.2300415039062, 245.2332763671875, 0.0, 0.0, 1.0]
+- color D: [0.0, 0.0, 0.0, 0.0, 0.0]
+- depth_info (/camera/depth/camera_info) frame=camera_depth_optical_frame size=640x480 model=plumb_bob
+- depth K: [385.7864990234375, 0.0, 317.01055908203125, 0.0, 385.7864990234375, 242.7740020751953, 0.0, 0.0, 1.0]
+- depth D: [0.0, 0.0, 0.0, 0.0, 0.0]
+- extrinsics (/camera/extrinsics/depth_to_color) R: [0.999626874923706, 0.026520270854234695, -0.006544497329741716, -0.026507003232836723, 0.9996464252471924, 0.0021057045087218285, 0.0065980274230241776, -0.0019314436940476298, 0.9999763369560242]
+- extrinsics (/camera/extrinsics/depth_to_color) t: [0.014813809655606747, 0.0005315231974236667, 0.0005116678075864911]
+
+执行结果
+- rgb_frames_total: 912
+- depth_frames_total: 916
+- pairs_exported: 912
+- pair_dt_ms_mean: 8.629
+- pair_dt_ms_p95: 15.863
+- pair_dt_ms_max: 36.440
+- rgb_png_exported: 912
+- depth_aligned_png_exported: 912
+- odom_poses_exported: 602
+- elapsed_sec: 67.919
+- outputs.rgb_dir: /home/cooper/kinectfusion/data/rgb
+- outputs.depth_aligned_dir: /home/cooper/kinectfusion/data/depth_aligned
+- outputs.pairs_file: /home/cooper/kinectfusion/data/rgbd_pairs.txt
+- outputs.trajectory_file: /home/cooper/kinectfusion/data/robot_trajectory_odom_tum.txt
+
+---
+
+任务计划（执行版）- 深度图转 PCD
+1) 读取 data/depth_aligned 下全部 16-bit 深度图。
+2) 从 export_stats.json 读取 color 相机内参 K 和分辨率。
+3) 按像素反投影生成点云（仅 x y z，单位米，跳过 z<=0）。
+4) 每张深度图输出一个 ASCII PCD 到 data/pcd。
+5) 输出 data/pcd_manifest.txt 与 data/pcd_stats.json。
+
+执行配置
+- depth_dir: /home/cooper/kinectfusion/data/depth_aligned
+- stats_json: /home/cooper/kinectfusion/data/export_stats.json
+- out_dir: /home/cooper/kinectfusion/data/pcd
+- glob: *.png
+- frame_id: camera_color_optical_frame
+
+执行结果
+- depth_png_count: 912
+- pcd_files_written: 912
+- total_points: 107213282
+- points_per_frame_min: 103015
+- points_per_frame_mean: 117558.423
+- points_per_frame_max: 120930
+- elapsed_sec: 494.464
+- outputs.pcd_dir: /home/cooper/kinectfusion/data/pcd
+- outputs.pcd_manifest: /home/cooper/kinectfusion/data/pcd_manifest.txt
+- outputs.pcd_stats: /home/cooper/kinectfusion/data/pcd_stats.json
+
+---
+
+任务计划（执行版）- 前50帧量程过滤 + 双边贝叶斯去噪 + PCD
+1) 读取 data/depth_aligned 中按文件名排序的前 50 帧深度图。
+2) 先按深度范围 0.3m~4.0m 过滤（超出置 0）。
+3) 对有效区域做 mask 归一化双边滤波去噪。
+4) 用逐像素时序贝叶斯（1D Kalman）融合得到平滑深度。
+5) 导出过滤后深度图（PNG）和对应逐帧点云（ASCII PCD）。
+6) 写出 manifest 与 stats。
+
+执行配置
+- depth_dir: /home/cooper/kinectfusion/data/depth_aligned
+- stats_json: /home/cooper/kinectfusion/data/export_stats.json
+- num_frames: 50
+- min_depth_m: 0.3
+- max_depth_m: 4.0
+- bilateral_d: 5
+- bilateral_sigma_color_m: 0.04
+- bilateral_sigma_space: 3.0
+- bayes_process_noise_m: 0.01
+- bayes_measurement_noise_m: 0.02
+
+执行结果
+- depth_png_written: 50
+- pcd_written: 50
+- total_points: 6218225
+- points_per_frame_min: 59815
+- points_per_frame_mean: 124364.500
+- points_per_frame_max: 164000
+- nonzero_depth_range_mm: [718, 4000]
+- elapsed_sec: 28.604
+- outputs.depth_dir: /home/cooper/kinectfusion/data/depth_filtered_50
+- outputs.pcd_dir: /home/cooper/kinectfusion/data/pcd_filtered_50
+- outputs.manifest: /home/cooper/kinectfusion/data/filtered50_manifest.txt
+- outputs.stats: /home/cooper/kinectfusion/data/filtered50_stats.json

@@ -1,0 +1,99 @@
+{
+  "bag": "/home/cooper/rtab_ws/data/2019-10-24-17-51-58.bag",
+  "topics": {
+    "rgb_topic": "/camera/color/image_raw",
+    "depth_topic": "/camera/depth/image_rect_raw",
+    "color_info_topic": "/camera/color/camera_info",
+    "depth_info_topic": "/camera/depth/camera_info",
+    "extr_topic": "/camera/extrinsics/depth_to_color",
+    "odom_topic": "/odom"
+  },
+  "rgb_frames_total": 912,
+  "depth_frames_total": 916,
+  "pairs_exported": 912,
+  "pair_dt_ms_mean": 8.629456162452698,
+  "pair_dt_ms_p95": 15.863466262817381,
+  "pair_dt_ms_max": 36.43965721130371,
+  "rgb_png_exported": 912,
+  "depth_aligned_png_exported": 912,
+  "avg_projected_pixels_per_depth_frame": 117550.46666666666,
+  "odom_poses_exported": 602,
+  "odom_header_frame_id": "odom",
+  "odom_child_frame_id": "base_footprint",
+  "elapsed_sec": 67.9185082912445,
+  "outputs": {
+    "rgb_dir": "/home/cooper/kinectfusion/data/rgb",
+    "depth_aligned_dir": "/home/cooper/kinectfusion/data/depth_aligned",
+    "pairs_file": "/home/cooper/kinectfusion/data/rgbd_pairs.txt",
+    "trajectory_file": "/home/cooper/kinectfusion/data/robot_trajectory_odom_tum.txt",
+    "task_plan_and_result_file": "/home/cooper/kinectfusion/data/task_plan_and_result.txt"
+  },
+  "camera_params": {
+    "color": {
+      "frame_id": "camera_color_optical_frame",
+      "width": 640,
+      "height": 480,
+      "distortion_model": "plumb_bob",
+      "K": [
+        617.162109375,
+        0.0,
+        329.2086486816406,
+        0.0,
+        617.2300415039062,
+        245.2332763671875,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "D": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "depth": {
+      "frame_id": "camera_depth_optical_frame",
+      "width": 640,
+      "height": 480,
+      "distortion_model": "plumb_bob",
+      "K": [
+        385.7864990234375,
+        0.0,
+        317.01055908203125,
+        0.0,
+        385.7864990234375,
+        242.7740020751953,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "D": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "depth_to_color_extrinsics": {
+      "R": [
+        0.999626874923706,
+        0.026520270854234695,
+        -0.006544497329741716,
+        -0.026507003232836723,
+        0.9996464252471924,
+        0.0021057045087218285,
+        0.0065980274230241776,
+        -0.0019314436940476298,
+        0.9999763369560242
+      ],
+      "t": [
+        0.014813809655606747,
+        0.0005315231974236667,
+        0.0005116678075864911
+      ]
+    }
+  }
+}

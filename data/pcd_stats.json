@@ -1,0 +1,27 @@
+{
+  "depth_dir": "/home/cooper/kinectfusion/data/depth_aligned",
+  "out_dir": "/home/cooper/kinectfusion/data/pcd",
+  "manifest_file": "/home/cooper/kinectfusion/data/pcd_manifest.txt",
+  "frame_id": "camera_color_optical_frame",
+  "glob": "*.png",
+  "files_processed": 912,
+  "pcd_files_written": 912,
+  "total_points": 107213282,
+  "points_per_frame_min": 103015,
+  "points_per_frame_max": 120930,
+  "points_per_frame_mean": 117558.42324561403,
+  "image_width": 640,
+  "image_height": 480,
+  "intrinsics_color_k": [
+    617.162109375,
+    0.0,
+    329.2086486816406,
+    0.0,
+    617.2300415039062,
+    245.2332763671875,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "elapsed_sec": 494.46404552459717
+}

@@ -1,0 +1,29 @@
+{
+  "backend_requested": "cpu",
+  "backend_used": "cpu",
+  "frames_processed": 912,
+  "odometry_success": 844,
+  "odometry_fail": 67,
+  "integrated_frames": 228,
+  "integrated_voxel_updates": 2247623,
+  "surface_points": 2073,
+  "elapsed_sec": 53.627575,
+  "config": {
+    "pairs_file": "/home/cooper/kinectfusion/data/rgbd_pairs.txt",
+    "depth_dir": "",
+    "export_stats": "/home/cooper/kinectfusion/data/export_stats.json",
+    "volume_dims": [96, 96, 96],
+    "icp_min_correspondences": 120,
+    "icp_dist_thresh_m": 0.100000,
+    "icp_angle_thresh_deg": 30.000000,
+    "voxel_size_m": 0.040000,
+    "truncation_m": 0.080000,
+    "integration_stride": 4
+  },
+  "outputs": {
+    "trajectory": "/home/cooper/kinectfusion/output/kinfu_teaching_cpp/camera_trajectory_tum.txt",
+    "surface_points": "/home/cooper/kinectfusion/output/kinfu_teaching_cpp/tsdf_surface_points.ply",
+    "mesh": "",
+    "icp_stats_csv": "/home/cooper/kinectfusion/output/kinfu_teaching_cpp/icp_iteration_stats.csv"
+  }
+}

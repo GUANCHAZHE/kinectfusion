@@ -1,0 +1,52 @@
+{
+  "inputs": {
+    "depth_dir": "/home/cooper/kinectfusion/data/depth_aligned",
+    "stats_json": "/home/cooper/kinectfusion/data/export_stats.json",
+    "selected_frames": 50,
+    "selected_from_total": 912,
+    "glob": "*.png"
+  },
+  "params": {
+    "num_frames": 50,
+    "min_depth_m": 0.3,
+    "max_depth_m": 4.0,
+    "bilateral_d": 5,
+    "bilateral_sigma_color_m": 0.04,
+    "bilateral_sigma_space": 3.0,
+    "bayes_process_noise_m": 0.01,
+    "bayes_measurement_noise_m": 0.02
+  },
+  "camera": {
+    "frame_id": "camera_color_optical_frame",
+    "width": 640,
+    "height": 480,
+    "color_k": [
+      617.162109375,
+      0.0,
+      329.2086486816406,
+      0.0,
+      617.2300415039062,
+      245.2332763671875,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "outputs": {
+    "out_depth_dir": "/home/cooper/kinectfusion/data/depth_filtered_50",
+    "out_pcd_dir": "/home/cooper/kinectfusion/data/pcd_filtered_50",
+    "manifest_out": "/home/cooper/kinectfusion/data/filtered50_manifest.txt",
+    "stats_out": "/home/cooper/kinectfusion/data/filtered50_stats.json"
+  },
+  "files_written": {
+    "depth_png": 50,
+    "pcd": 50
+  },
+  "points": {
+    "total_points": 6218225,
+    "points_per_frame_min": 59815,
+    "points_per_frame_max": 164000,
+    "points_per_frame_mean": 124364.5
+  },
+  "elapsed_sec": 28.603739500045776
+}
